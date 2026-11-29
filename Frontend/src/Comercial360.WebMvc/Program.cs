@@ -12,6 +12,12 @@ builder.Services.AddHttpClient<ISalesApiClient, SalesApiClient>(client =>
         ?? throw new InvalidOperationException("Falta la configuración BackendApi:BaseUrl.");
     client.BaseAddress = new Uri(baseUrl, UriKind.Absolute);
 });
+builder.Services.AddHttpClient<ISecurityLogsApiClient, SecurityLogsApiClient>(client =>
+{
+    var baseUrl = builder.Configuration["BackendApi:BaseUrl"]
+        ?? throw new InvalidOperationException("Falta la configuración BackendApi:BaseUrl.");
+    client.BaseAddress = new Uri(baseUrl, UriKind.Absolute);
+});
 
 var app = builder.Build();
 
