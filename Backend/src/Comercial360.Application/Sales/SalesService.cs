@@ -133,6 +133,31 @@ public sealed class SalesService(ISalesRepository salesRepository, IUnitOfWork u
         return sale is null ? null : ToResponse(sale);
     }
 
+    public async Task<SalesReportResponse> GetSalesReportAsync(
+        DateOnly from,
+        DateOnly to,
+        CancellationToken cancellationToken)
+    {
+        if (from == default || to == default)
+            throw new SaleValidationException("Debe indicar la fecha inicial y la fecha final del reporte.");
+        if (from > to)
+            throw new SaleValidationException("La fecha inicial no puede ser mayor que la fecha final.");
+        if (to.DayNumber - from.DayNumber > MaxReportRangeDays)
+            throw new SaleValidationException(
+                $"El rango del reporte no puede superar los {MaxReportRangeDays} días.");
+
+        var fromUtc = new DateTimeOffset(from.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero);
+        var toUtcExclusive = new DateTimeOffset(to.AddDays(1).ToDateTime(TimeOnly.MinValue), TimeSpan.Zero);
+        var sales = await salesRepository.GetSalesByDateRangeAsync(fromUtc, toUtcExclusive, cancellationToken);
+
+        return new SalesReportResponse(
+            from, to, sales.Count,
+            sales.Sum(x => x.Subtotal), sales.Sum(x => x.TaxTotal), sales.Sum(x => x.Total),
+            sales);
+    }
+
+    private const int MaxReportRangeDays = 366;
+
     public async Task<ElectronicDocumentResponse?> GetElectronicDocumentAsync(
         Guid documentId,
         CancellationToken cancellationToken)

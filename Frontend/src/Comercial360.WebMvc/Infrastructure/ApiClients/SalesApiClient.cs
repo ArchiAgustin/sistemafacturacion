@@ -45,6 +45,24 @@ public sealed class SalesApiClient(HttpClient http) : ISalesApiClient
             ?? throw new InvalidOperationException("La API devolvió una venta vacía.");
     }
 
+    public async Task<(SalesReportResponse? Report, string? Error)> GetSalesReportAsync(
+        DateOnly from, DateOnly to, CancellationToken cancellationToken)
+    {
+        var uri = $"api/sales/report?from={from:yyyy-MM-dd}&to={to:yyyy-MM-dd}";
+        using var response = await http.GetAsync(uri, cancellationToken);
+        if (response.IsSuccessStatusCode)
+        {
+            var report = await response.Content.ReadFromJsonAsync<SalesReportResponse>(cancellationToken);
+            return report is null
+                ? throw new InvalidOperationException("La API devolvió un reporte de ventas vacío.")
+                : (report, null);
+        }
+
+        var problem = await response.Content.ReadFromJsonAsync<ProblemDetails>(cancellationToken);
+        var error = problem?.Detail ?? problem?.Title ?? $"La API respondió HTTP {(int)response.StatusCode}.";
+        return (null, error);
+    }
+
     public async Task<ElectronicDocumentResponse?> GetElectronicDocumentAsync(
         Guid documentId, CancellationToken cancellationToken)
     {

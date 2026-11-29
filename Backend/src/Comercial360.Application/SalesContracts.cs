@@ -37,5 +37,25 @@ public sealed record CatalogProductResponse(
 public sealed record ElectronicDocumentResponse(
     Guid Id, Guid SaleId, string DocumentType, string Status, string? ExternalReference, DateTimeOffset CreatedAtUtc);
 
+public sealed record SalesReportItemResponse(
+    Guid SaleId,
+    DateTimeOffset CreatedAtUtc,
+    string CustomerName,
+    string CustomerDocumentNumber,
+    string DocumentType,
+    string SaleStatus,
+    decimal Subtotal,
+    decimal TaxTotal,
+    decimal Total);
+
+public sealed record SalesReportResponse(
+    DateOnly From,
+    DateOnly To,
+    int SalesCount,
+    decimal Subtotal,
+    decimal TaxTotal,
+    decimal Total,
+    IReadOnlyCollection<SalesReportItemResponse> Sales);
+
 public sealed class SaleValidationException(string message) : Exception(message);
 public sealed class SaleConflictException(string message) : Exception(message);
