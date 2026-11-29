@@ -32,6 +32,24 @@ public sealed class SalesController(ISalesService salesService) : ControllerBase
         }
     }
 
+    [HttpGet("report")]
+    [ProducesResponseType(typeof(SalesReportResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<SalesReportResponse>> GetReport(
+        [FromQuery] DateOnly from,
+        [FromQuery] DateOnly to,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            return Ok(await salesService.GetSalesReportAsync(from, to, cancellationToken));
+        }
+        catch (SaleValidationException exception)
+        {
+            return Problem(statusCode: StatusCodes.Status400BadRequest, title: "Rango de fechas inválido", detail: exception.Message);
+        }
+    }
+
     [HttpGet("{id:guid}")]
     public async Task<ActionResult<SaleResponse>> GetById(Guid id, CancellationToken cancellationToken)
     {

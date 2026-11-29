@@ -12,6 +12,10 @@ public interface ISalesPageService
         string idempotencyKey,
         CancellationToken cancellationToken);
     Task<SaleResponse?> GetSaleAsync(Guid saleId, CancellationToken cancellationToken);
+    Task<(SalesReportResponse? Report, string? Error)> GetSalesReportAsync(
+        DateOnly from,
+        DateOnly to,
+        CancellationToken cancellationToken);
 }
 
 public sealed class SalesPageService(ISalesApiClient salesApiClient) : ISalesPageService
@@ -32,4 +36,10 @@ public sealed class SalesPageService(ISalesApiClient salesApiClient) : ISalesPag
 
     public Task<SaleResponse?> GetSaleAsync(Guid saleId, CancellationToken cancellationToken) =>
         salesApiClient.GetSaleAsync(saleId, cancellationToken);
+
+    public Task<(SalesReportResponse? Report, string? Error)> GetSalesReportAsync(
+        DateOnly from,
+        DateOnly to,
+        CancellationToken cancellationToken) =>
+        salesApiClient.GetSalesReportAsync(from, to, cancellationToken);
 }

@@ -13,6 +13,10 @@ public interface ISalesRepository
         CancellationToken cancellationToken);
     Task<Sale?> GetByIdAsync(Guid saleId, CancellationToken cancellationToken);
     Task<ElectronicDocument?> GetElectronicDocumentAsync(Guid documentId, CancellationToken cancellationToken);
+    Task<IReadOnlyCollection<SalesReportItemResponse>> GetSalesByDateRangeAsync(
+        DateTimeOffset fromUtc,
+        DateTimeOffset toUtcExclusive,
+        CancellationToken cancellationToken);
     void AddSale(Sale sale);
     void AddStockMovement(StockMovement movement);
     void AddOutboxMessage(OutboxMessage message);
