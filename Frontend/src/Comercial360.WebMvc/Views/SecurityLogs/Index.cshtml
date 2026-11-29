@@ -1,0 +1,68 @@
+@model Comercial360.WebMvc.ViewModels.SecurityLogsViewModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Logs de seguridad";
+    var report = Model.Report;
+}
+
+<h1>Logs de seguridad</h1>
+<p>Auditoría de ventas y facturas registradas. Las fechas y horas corresponden a Perú (UTC-5).</p>
+
+<form method="get" asp-action="Index" class="row g-3 mb-4">
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+    <div class="col-sm-4">
+        <label asp-for="From" class="form-label"></label>
+        <input asp-for="From" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" required />
+    </div>
+    <div class="col-sm-4">
+        <label asp-for="To" class="form-label"></label>
+        <input asp-for="To" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" required />
+    </div>
+    <div class="col-sm-4 align-self-end">
+        <button type="submit" class="btn btn-primary">Consultar</button>
+    </div>
+</form>
+
+@if (report is not null)
+{
+    <p><strong>@report.TotalCount</strong> @(report.TotalCount == 1 ? "registro encontrado." : "registros encontrados.")</p>
+    @if (report.Items.Count == 0)
+    {
+        <div class="alert alert-info" role="status">No hay registros para las fechas y la página seleccionadas.</div>
+    }
+    else
+    {
+        <div class="table-responsive" role="region" aria-label="Resultados de auditoría" tabindex="0">
+            <table class="table table-striped align-middle security-logs-table">
+                <caption>Ventas registradas entre @report.From.ToString("dd/MM/yyyy") y @report.To.ToString("dd/MM/yyyy").</caption>
+                <thead>
+                    <tr><th scope="col">Fecha y hora</th><th scope="col">Evento</th><th scope="col">Actor</th><th scope="col">IP</th><th scope="col">Venta / comprobante</th><th scope="col">Solicitud</th></tr>
+                </thead>
+                <tbody>
+                @foreach (var item in report.Items)
+                {
+                    <tr>
+                        <td class="text-nowrap">@item.CreatedAtUtc.ToOffset(TimeSpan.FromHours(-5)).ToString("dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture)</td>
+                        <td>@(item.EventType == "SaleRegistered" ? "Venta registrada" : item.EventType)</td>
+                        <td>@item.Actor</td>
+                        <td>@(item.IpAddress ?? "No disponible")</td>
+                        <td><a asp-controller="Sales" asp-action="Details" asp-route-id="@item.SaleId">@item.SaleId</a><br /><small>Comprobante: @item.ElectronicDocumentId</small></td>
+                        <td class="text-break">@item.TraceId</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+    <nav aria-label="Paginación de logs" class="d-flex gap-3 align-items-center">
+        @if (report.Page > 1)
+        {
+            <a asp-action="Index" asp-route-from="@report.From.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" asp-route-to="@report.To.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" asp-route-page="@(report.Page - 1)" class="btn btn-outline-secondary">Anterior</a>
+        }
+        <span>Página @report.Page de @Math.Max(1, (int)Math.Ceiling((double)report.TotalCount / report.PageSize))</span>
+        @if ((long)report.Page * report.PageSize < report.TotalCount)
+        {
+            <a asp-action="Index" asp-route-from="@report.From.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" asp-route-to="@report.To.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" asp-route-page="@(report.Page + 1)" class="btn btn-outline-secondary">Siguiente</a>
+        }
+    </nav>
+}
