@@ -15,6 +15,8 @@ public sealed class Comercial360DbContext(DbContextOptions<Comercial360DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.ApplyConfiguration(new SecurityLogConfiguration());
+
         modelBuilder.Entity<Customer>(entity =>
         {
             entity.ToTable("Customers");

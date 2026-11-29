@@ -58,3 +58,11 @@ dotnet build Frontend\Comercial360.Frontend.sln
 - No se ha integrado autenticación/autorización; úsalo únicamente en desarrollo y no lo expongas a una red o entorno productivo sin implementar identidad, permisos y controles operativos del informe.
 
 El script SQL debe ejecutarse sobre la base destino antes de iniciar la aplicación. Si ya existe una versión previa de las tablas con otra estructura, revisa y migra el esquema en lugar de confiar en la creación condicional.
+
+## RF02: logs de seguridad
+
+Cada nueva venta o factura confirmada genera un registro de auditoría en la misma transacción. Incluye fecha UTC, venta, comprobante, evento, actor, IP y trazabilidad de la solicitud. Reintentar la misma operación no duplica el log. El reporte se abre desde **Logs de seguridad** en la navegación y permite consultar fechas inclusivas de Perú (UTC-5), con páginas de 50 registros.
+
+Ejecuta `Database/002_RF02_SecurityLogs.sql` en la base existente antes de iniciar esta versión. Para una instalación nueva, ejecuta primero el script base `Database/Comercial360.Database.sql` y después el script RF02. Las ventas históricas no se modifican ni generan logs retroactivos.
+
+Consulta [la guía RF02](docs/RF02.md) para los pasos de revisión, el endpoint, las pruebas y las evidencias.

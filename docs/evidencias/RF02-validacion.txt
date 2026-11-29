@@ -1,0 +1,26 @@
+RF02 - Validación realizada el 29/11/2026
+
+Entorno: .NET SDK 10.0.403, SQL Server LocalDB 2025, Chrome headless.
+Las bases temporales de pruebas se eliminaron al terminar.
+
+dotnet build Backend/Comercial360.Backend.sln
+Compilación correcta. 0 advertencias, 0 errores.
+
+dotnet build Frontend/Comercial360.Frontend.sln
+Compilación correcta. 0 advertencias, 0 errores.
+
+dotnet test Backend/tests/Comercial360.RF02.Tests/Comercial360.RF02.Tests.csproj
+Con error: 0, Superado: 15, Omitido: 0, Total: 15.
+
+Comprobación en navegador con las aplicaciones y SQL reales:
+PASS: initial report, default dates, empty state
+PASS: real sale through MVC -> API -> SQL -> report
+PASS: audit persists after reload
+PASS: mobile layout has no page overflow
+PASS: reversed range validation
+PASS: empty date validation
+PASS: malformed dates validation
+PASS: invalid page validation
+PASS: backend outage displays error, not an empty success
+
+Capturas: RF02-reporte.png, RF02-reporte-movil.png, RF02-validacion.png.
