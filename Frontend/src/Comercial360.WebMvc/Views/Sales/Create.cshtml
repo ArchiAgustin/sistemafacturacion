@@ -1,0 +1,55 @@
+@model Comercial360.WebMvc.ViewModels.RegisterSaleViewModel
+@{
+    ViewData["Title"] = "Registrar venta";
+}
+
+<h1>Registrar venta</h1>
+<p class="text-muted">El backend obtiene precios, calcula los importes y descuenta stock en una sola transacción.</p>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input asp-for="IdempotencyKey" type="hidden" />
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <label asp-for="CustomerId" class="form-label">Cliente</label>
+            <select asp-for="CustomerId" asp-items="Model.Customers" class="form-select">
+                <option value="">Seleccione un cliente</option>
+            </select>
+            <span asp-validation-for="CustomerId" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="DocumentType" class="form-label">Tipo de comprobante</label>
+            <select asp-for="DocumentType" class="form-select">
+                <option value="Invoice">Factura</option>
+                <option value="BillOfSale">Boleta</option>
+            </select>
+        </div>
+    </div>
+
+    <h2 class="h5">Productos</h2>
+    @for (var index = 0; index < Model.Items.Count; index++)
+    {
+        <div class="row g-3 mb-2">
+            <div class="col-md-8">
+                <label class="form-label" for="Items_@(index)__ProductId">Producto</label>
+                <select asp-for="Items[index].ProductId" asp-items="Model.Products" class="form-select">
+                    <option value="">Seleccione un producto (opcional)</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" asp-for="Items[index].Quantity">Cantidad</label>
+                <input asp-for="Items[index].Quantity" class="form-control" type="number" min="0.001" step="0.001" />
+                <span asp-validation-for="Items[index].Quantity" class="text-danger"></span>
+            </div>
+        </div>
+    }
+
+    <button class="btn btn-primary mt-3" type="submit">Registrar venta</button>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary mt-3">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

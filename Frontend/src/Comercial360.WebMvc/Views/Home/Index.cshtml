@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = "Comercial360";
+}
+
+<section class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-3">
+        <p class="text-uppercase text-primary fw-semibold mb-2">Ventas · Inventario · Comprobantes</p>
+        <h1 class="display-5 fw-bold">Comercial360</h1>
+        <p class="col-md-8 fs-5">Registre ventas desde este frontend MVC. Los precios, impuestos y stock se validan en el backend.</p>
+        <a class="btn btn-primary btn-lg" asp-controller="Sales" asp-action="Create">Registrar una venta</a>
+    </div>
+</section>
+
+<div class="alert alert-info">
+    <strong>Modo demostración:</strong> el comprobante se guarda como pendiente. No se envía a SUNAT, PSE ni OSE.
+</div>

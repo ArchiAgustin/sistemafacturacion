@@ -1,0 +1,34 @@
+E:\CLASES UPN\TALLER DOCUMENTO TECNICO DE ARQUITECURA\ejercicio\Backend\src\Comercial360.Adapters.ElectronicInvoicing\bin\Debug\net10.0\Comercial360.Adapters.ElectronicInvoicing.deps.json
+E:\CLASES UPN\TALLER DOCUMENTO TECNICO DE ARQUITECURA\ejercicio\Backend\src\Comercial360.Adapters.ElectronicInvoicing\bin\Debug\net10.0\Comercial360.Adapters.ElectronicInvoicing.dll
+E:\CLASES UPN\TALLER DOCUMENTO TECNICO DE ARQUITECURA\ejercicio\Backend\src\Comercial360.Adapters.ElectronicInvoicing\bin\Debug\net10.0\Comercial360.Adapters.ElectronicInvoicing.pdb
+E:\CLASES UPN\TALLER DOCUMENTO TECNICO DE ARQUITECURA\ejercicio\Backend\src\Comercial360.Adapters.ElectronicInvoicing\bin\Debug\net10.0\Comercial360.Application.dll
+E:\CLASES UPN\TALLER DOCUMENTO TECNICO DE ARQUITECURA\ejercicio\Backend\src\Comercial360.Adapters.ElectronicInvoicing\bin\Debug\net10.0\Comercial360.Domain.dll
+E:\CLASES UPN\TALLER DOCUMENTO TECNICO DE ARQUITECURA\ejercicio\Backend\src\Comercial360.Adapters.ElectronicInvoicing\bin\Debug\net10.0\Comercial360.Application.pdb
+E:\CLASES UPN\TALLER DOCUMENTO TECNICO DE ARQUITECURA\ejercicio\Backend\src\Comercial360.Adapters.ElectronicInvoicing\bin\Debug\net10.0\Comercial360.Domain.pdb
+E:\CLASES UPN\TALLER DOCUMENTO TECNICO DE ARQUITECURA\ejercicio\Backend\src\Comercial360.Adapters.ElectronicInvoicing\obj\Debug\net10.0\Comercial360.Adapters.ElectronicInvoicing.csproj.AssemblyReference.cache
+E:\CLASES UPN\TALLER DOCUMENTO TECNICO DE ARQUITECURA\ejercicio\Backend\src\Comercial360.Adapters.ElectronicInvoicing\obj\Debug\net10.0\Comercial360.Adapters.ElectronicInvoicing.GeneratedMSBuildEditorConfig.editorconfig
+E:\CLASES UPN\TALLER DOCUMENTO TECNICO DE ARQUITECURA\ejercicio\Backend\src\Comercial360.Adapters.ElectronicInvoicing\obj\Debug\net10.0\Comercial360.Adapters.ElectronicInvoicing.AssemblyInfoInputs.cache
+E:\CLASES UPN\TALLER DOCUMENTO TECNICO DE ARQUITECURA\ejercicio\Backend\src\Comercial360.Adapters.ElectronicInvoicing\obj\Debug\net10.0\Comercial360.Adapters.ElectronicInvoicing.AssemblyInfo.cs
+E:\CLASES UPN\TALLER DOCUMENTO TECNICO DE ARQUITECURA\ejercicio\Backend\src\Comercial360.Adapters.ElectronicInvoicing\obj\Debug\net10.0\Comercial360.Adapters.ElectronicInvoicing.csproj.CoreCompileInputs.cache
+E:\CLASES UPN\TALLER DOCUMENTO TECNICO DE ARQUITECURA\ejercicio\Backend\src\Comercial360.Adapters.ElectronicInvoicing\obj\Debug\net10.0\Comercia.9458A556.Up2Date
+E:\CLASES UPN\TALLER DOCUMENTO TECNICO DE ARQUITECURA\ejercicio\Backend\src\Comercial360.Adapters.ElectronicInvoicing\obj\Debug\net10.0\Comercial360.Adapters.ElectronicInvoicing.dll
+E:\CLASES UPN\TALLER DOCUMENTO TECNICO DE ARQUITECURA\ejercicio\Backend\src\Comercial360.Adapters.ElectronicInvoicing\obj\Debug\net10.0\refint\Comercial360.Adapters.ElectronicInvoicing.dll
+E:\CLASES UPN\TALLER DOCUMENTO TECNICO DE ARQUITECURA\ejercicio\Backend\src\Comercial360.Adapters.ElectronicInvoicing\obj\Debug\net10.0\Comercial360.Adapters.ElectronicInvoicing.pdb
+E:\CLASES UPN\TALLER DOCUMENTO TECNICO DE ARQUITECURA\ejercicio\Backend\src\Comercial360.Adapters.ElectronicInvoicing\obj\Debug\net10.0\ref\Comercial360.Adapters.ElectronicInvoicing.dll
+C:\Users\Archi\Music\SistemaFacturacion\SistemaFacturacion\Backend\src\Comercial360.Adapters.ElectronicInvoicing\bin\Debug\net10.0\Comercial360.Adapters.ElectronicInvoicing.deps.json
+C:\Users\Archi\Music\SistemaFacturacion\SistemaFacturacion\Backend\src\Comercial360.Adapters.ElectronicInvoicing\bin\Debug\net10.0\Comercial360.Adapters.ElectronicInvoicing.dll
+C:\Users\Archi\Music\SistemaFacturacion\SistemaFacturacion\Backend\src\Comercial360.Adapters.ElectronicInvoicing\bin\Debug\net10.0\Comercial360.Adapters.ElectronicInvoicing.pdb
+C:\Users\Archi\Music\SistemaFacturacion\SistemaFacturacion\Backend\src\Comercial360.Adapters.ElectronicInvoicing\bin\Debug\net10.0\Comercial360.Application.dll
+C:\Users\Archi\Music\SistemaFacturacion\SistemaFacturacion\Backend\src\Comercial360.Adapters.ElectronicInvoicing\bin\Debug\net10.0\Comercial360.Domain.dll
+C:\Users\Archi\Music\SistemaFacturacion\SistemaFacturacion\Backend\src\Comercial360.Adapters.ElectronicInvoicing\bin\Debug\net10.0\Comercial360.Application.pdb
+C:\Users\Archi\Music\SistemaFacturacion\SistemaFacturacion\Backend\src\Comercial360.Adapters.ElectronicInvoicing\bin\Debug\net10.0\Comercial360.Domain.pdb
+C:\Users\Archi\Music\SistemaFacturacion\SistemaFacturacion\Backend\src\Comercial360.Adapters.ElectronicInvoicing\obj\Debug\net10.0\Comercial360.Adapters.ElectronicInvoicing.csproj.AssemblyReference.cache
+C:\Users\Archi\Music\SistemaFacturacion\SistemaFacturacion\Backend\src\Comercial360.Adapters.ElectronicInvoicing\obj\Debug\net10.0\Comercial360.Adapters.ElectronicInvoicing.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Archi\Music\SistemaFacturacion\SistemaFacturacion\Backend\src\Comercial360.Adapters.ElectronicInvoicing\obj\Debug\net10.0\Comercial360.Adapters.ElectronicInvoicing.AssemblyInfoInputs.cache
+C:\Users\Archi\Music\SistemaFacturacion\SistemaFacturacion\Backend\src\Comercial360.Adapters.ElectronicInvoicing\obj\Debug\net10.0\Comercial360.Adapters.ElectronicInvoicing.AssemblyInfo.cs
+C:\Users\Archi\Music\SistemaFacturacion\SistemaFacturacion\Backend\src\Comercial360.Adapters.ElectronicInvoicing\obj\Debug\net10.0\Comercial360.Adapters.ElectronicInvoicing.csproj.CoreCompileInputs.cache
+C:\Users\Archi\Music\SistemaFacturacion\SistemaFacturacion\Backend\src\Comercial360.Adapters.ElectronicInvoicing\obj\Debug\net10.0\Comercia.9458A556.Up2Date
+C:\Users\Archi\Music\SistemaFacturacion\SistemaFacturacion\Backend\src\Comercial360.Adapters.ElectronicInvoicing\obj\Debug\net10.0\Comercial360.Adapters.ElectronicInvoicing.dll
+C:\Users\Archi\Music\SistemaFacturacion\SistemaFacturacion\Backend\src\Comercial360.Adapters.ElectronicInvoicing\obj\Debug\net10.0\refint\Comercial360.Adapters.ElectronicInvoicing.dll
+C:\Users\Archi\Music\SistemaFacturacion\SistemaFacturacion\Backend\src\Comercial360.Adapters.ElectronicInvoicing\obj\Debug\net10.0\Comercial360.Adapters.ElectronicInvoicing.pdb
+C:\Users\Archi\Music\SistemaFacturacion\SistemaFacturacion\Backend\src\Comercial360.Adapters.ElectronicInvoicing\obj\Debug\net10.0\ref\Comercial360.Adapters.ElectronicInvoicing.dll
